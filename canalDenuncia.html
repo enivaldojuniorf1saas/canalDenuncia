@@ -321,6 +321,7 @@
                                 <i class="fas fa-cloud-arrow-up text-3xl text-franco-blue"></i>
                                 <p class="text-sm font-bold text-franco-sidebar dark:text-franco-light">Arraste os arquivos aqui ou toque para navegar</p>
                                 <p class="text-xs text-franco-sidebar/60 dark:text-franco-light/60">Extensões permitidas: PDF, PNG, JPG, MP3 e MP4 (Limite de 15MB)</p>
+
                             </div>
                         </div>
 
@@ -657,6 +658,7 @@
             return isValid;
         }
 
+
        // Drag & Drop
         function triggerFileInput() { document.getElementById('evidence-file').click(); }
         function handleFileSelect(e) { addFilesToList(e.target.files); }
@@ -687,6 +689,7 @@
                 }
                 
                 uploadedFiles.push(file);
+
             }
             updateFileList();
         }
