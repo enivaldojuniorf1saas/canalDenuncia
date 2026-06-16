@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Franco | Canal de Denúncia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="https://i.postimg.cc/mrbnknx7/franco2.png">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        franco: {
+                            blue: '#2db1f6',          
+                            dark: '#232c33',          
+                            light: '#ffffff',         
+                            gray: '#f3f4f6',          
+                            sidebar: '#032d4b',       
+                            sidebarHover: '#104066',
+                            blueDark: '##112c40'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { transition: background-color 0.3s ease, color 0.3s ease; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        .dark ::-webkit-scrollbar-thumb { background: #032d4b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb { background: #f3f4f6; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #2db1f6; }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col justify-between bg-franco-light dark:bg-franco-dark text-franco-sidebar dark:text-franco-light">
+
+    <header class="bg-[#112c42] text-white sticky top-0 z-40 shadow-md transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('welcome')">
+                <img src="https://i.postimg.cc/x8gKvn7Y/icon-Fr-removebg-preview.png" alt="Logo Franco" class="w-8 h-8 object-contain" style="filter: brightness(0) invert(1);">
+                <span class="font-extrabold text-2xl tracking-tight text-white">Franco</span>
+            </div>
+            
+
+            <!-- Quick Actions -->
+            <div class="flex items-center gap-3 sm:gap-4">
+                <button onclick="toggleTheme()" class="p-2.5 rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-all" aria-label="Alternar Tema" title="Alternar Tema Claro/Escuro">
+                    <i id="theme-icon" class="fas fa-moon text-sm sm:text-base"></i>
+                </button>
+                <button onclick="switchTab('tracker-section')" class="bg-white text-[#112c42] hover:bg-gray-100 font-bold px-6 py-2.5 rounded-full transition-all text-sm sm:text-[15px] shadow-sm">
+                    <i class="fas fa-search"></i> Acompanhar Caso
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
+        
+        <div id="welcome-view" class="space-y-10 animate-fadeIn">
+            
+            <div class="text-center md:text-left space-y-4">
+                <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-franco-sidebar dark:text-franco-light tracking-tight">
+                    Canal Confidencial da <span class="text-franco-blue">Franco</span>
+                </h1>
+                <p class="text-franco-sidebar/80 dark:text-franco-light/85 text-base sm:text-lg leading-relaxed max-w-3xl">
+                    A Franco valoriza a transparência, o respeito e a integridade. Este ambiente foi projetado para que você possa reportar de forma segura qualquer desvio de conduta, fraude, assédio ou violação às nossas diretrizes éticas.
+                </p>
+            </div>
+
+            <div class="bg-franco-blue/5 border border-franco-blue/20 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row gap-6 md:gap-8 items-start md:items-center">
+                <div class="bg-gradient-to-tr from-franco-blue to-franco-sidebar w-16 h-16 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg shadow-franco-blue/20">
+                    <i class="fas fa-user-shield text-2xl text-white"></i>
+                </div>
+                <div class="space-y-3">
+                    <h2 class="text-xl font-bold text-franco-sidebar dark:text-franco-light">O seu anonimato é protegido.</h2>
+                    <p class="text-sm text-franco-sidebar/80 dark:text-franco-light/80 leading-relaxed">
+                        Você está em um ambiente isolado. Nossa plataforma é estruturada para proteger a sua identidade. De acordo com a <b>Lei Geral de Proteção de Dados (LGPD)</b> e as melhores práticas de Compliance:
+                    </p>
+                    <ul class="text-sm text-franco-sidebar dark:text-franco-light/90 space-y-2 font-medium">
+                        <li class="flex items-center gap-2.5">
+                            <i class="fas fa-check-circle text-franco-blue"></i> Garantimos a não-retaliação a denunciantes de boa-fé.
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fas fa-check-circle text-franco-blue"></i> Não registramos seu IP ou informações do seu dispositivo.
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fas fa-check-circle text-franco-blue"></i> Seu relato será analisado de forma imparcial pelo Comitê de Ética.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-franco-gray dark:border-franco-sidebarHover pt-8 flex flex-col gap-6">
+                
+                <div class="p-4 rounded-xl bg-franco-gray/40 dark:bg-franco-sidebar/30 border border-franco-gray dark:border-franco-sidebar/50 flex items-start gap-3">
+                    <div class="pt-0.5">
+                        <input type="checkbox" id="concordo_welcome" class="w-5 h-5 text-franco-blue focus:ring-franco-blue border-franco-gray dark:border-franco-sidebar/50 bg-franco-light dark:bg-franco-dark rounded cursor-pointer transition-colors">
+                    </div>
+                    <label for="concordo_welcome" class="text-sm text-franco-sidebar/80 dark:text-franco-light/85 leading-relaxed select-none cursor-pointer">
+                        Compreendo as diretrizes de segurança e declaro que prestarei informações verdadeiras e de boa-fé. Estou ciente de que denúncias caluniosas deliberadas podem acarretar em sanções éticas. <span class="text-red-500 font-bold">*</span>
+                    </label>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button onclick="startReportingForm()" class="flex-1 bg-franco-blue hover:bg-opacity-90 text-white font-bold px-6 py-4 rounded-xl transition-all shadow-lg shadow-franco-blue/20 flex items-center justify-center gap-2 text-lg">
+                        <i class="fas fa-file-signature"></i> Fazer uma Denúncia
+                    </button>
+                    <button onclick="switchTab('tracker-section')" class="flex-1 bg-white dark:bg-franco-dark hover:bg-franco-gray dark:hover:bg-slate-800 text-franco-sidebar dark:text-franco-light border border-franco-gray dark:border-franco-sidebarHover font-semibold px-6 py-4 rounded-xl transition-all flex items-center justify-center gap-2 text-lg shadow-sm">
+                        <i class="fas fa-magnifying-glass"></i> Acompanhar Relato
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <section id="form-section" class="hidden bg-white dark:bg-franco-sidebar rounded-3xl border border-franco-gray dark:border-franco-sidebar/50 shadow-xl overflow-hidden animate-fadeIn">
+            <div class="bg-franco-gray/60 dark:bg-franco-dark/60 border-b border-franco-gray dark:border-franco-sidebar/50 px-6 py-4 flex items-center justify-between overflow-x-auto gap-4">
+                <div class="flex items-center gap-8 min-w-max mx-auto">
+                    <div id="step-indicator-1" class="flex items-center gap-2 text-franco-blue font-semibold text-sm">
+                        <span class="w-7 h-7 rounded-full bg-franco-blue text-white flex items-center justify-center font-bold text-xs">1</span>
+                        <span>Identificação</span>
+                    </div>
+                    <div class="w-10 h-0.5 bg-franco-gray dark:bg-slate-700" id="step-line-1"></div>
+                    <div id="step-indicator-2" class="flex items-center gap-2 text-franco-sidebar/40 dark:text-franco-light/40 font-semibold text-sm">
+                        <span class="w-7 h-7 rounded-full bg-franco-gray dark:bg-slate-800 text-franco-sidebar/40 dark:text-franco-light/40 flex items-center justify-center font-bold text-xs" id="step-badge-2">2</span>
+                        <span>Classificação</span>
+                    </div>
+                    <div class="w-10 h-0.5 bg-franco-gray dark:bg-slate-700" id="step-line-2"></div>
+                    <div id="step-indicator-3" class="flex items-center gap-2 text-franco-sidebar/40 dark:text-franco-light/40 font-semibold text-sm">
+                        <span class="w-7 h-7 rounded-full bg-franco-gray dark:bg-slate-800 text-franco-sidebar/40 dark:text-franco-light/40 flex items-center justify-center font-bold text-xs" id="step-badge-3">3</span>
+                        <span>Relato Detalhado</span>
+                    </div>
+                    <div class="w-10 h-0.5 bg-franco-gray dark:bg-slate-700" id="step-line-3"></div>
+                    <div id="step-indicator-4" class="flex items-center gap-2 text-franco-sidebar/40 dark:text-franco-light/40 font-semibold text-sm">
+                        <span class="w-7 h-7 rounded-full bg-franco-gray dark:bg-slate-800 text-franco-sidebar/40 dark:text-franco-light/40 flex items-center justify-center font-bold text-xs" id="step-badge-4">4</span>
+                        <span>Evidências</span>
+                    </div>
+                </div>
+            </div>
+
+            <form id="denuncia-form" onsubmit="handleFormSubmit(event)" class="p-6 sm:p-10 space-y-8">
+                
+                <div id="step-content-1" class="space-y-6">
+                    <div class="border-b border-franco-gray dark:border-franco-sidebarHover pb-4">
+                        <h2 class="text-xl font-bold text-franco-sidebar dark:text-franco-light flex items-center gap-2">
+                            <i class="fas fa-user-shield text-franco-blue"></i> 1. Tipo de Relato e Identificação
+                        </h2>
+                        <p class="text-xs text-franco-sidebar/70 dark:text-franco-light/75 mt-1">Sua denúncia pode ser totalmente anônima ou identificada.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <label class="relative flex flex-col p-5 rounded-2xl border-2 border-franco-blue bg-franco-blue/5 cursor-pointer select-none transition-all" id="label-anonimo">
+                            <input type="radio" name="anonimato" value="anonimo" checked class="absolute top-4 right-4 text-franco-blue focus:ring-franco-blue border-franco-gray dark:border-franco-sidebar/50 bg-franco-light dark:bg-franco-dark w-5 h-5" onchange="toggleAnonimatoFields(this.value)">
+                            <div class="flex items-center gap-3">
+                                <span class="text-2xl text-franco-blue"><i class="fas fa-mask"></i></span>
+                                <h3 class="font-bold text-franco-sidebar dark:text-franco-light">Relato Anônimo</h3>
+                            </div>
+                            <p class="text-xs text-franco-sidebar/70 dark:text-franco-light/70 mt-2 leading-relaxed">
+                                Nenhuma informação pessoal será coletada. No final, você receberá um protocolo seguro para poder acompanhar com o setor de Denúncia.
+                            </p>
+                        </label>
+
+                        <label class="relative flex flex-col p-5 rounded-2xl border border-franco-gray dark:border-franco-sidebarHover bg-franco-gray/30 dark:bg-franco-dark/40 cursor-pointer select-none transition-all" id="label-identificado">
+                            <input type="radio" name="anonimato" value="identificado" class="absolute top-4 right-4 text-franco-blue focus:ring-franco-blue border-franco-gray dark:border-franco-sidebar/50 bg-franco-light dark:bg-franco-dark w-5 h-5" onchange="toggleAnonimatoFields(this.value)">
+                            <div class="flex items-center gap-3">
+                                <span class="text-2xl text-franco-sidebar dark:text-franco-blue"><i class="fas fa-id-card"></i></span>
+                                <h3 class="font-bold text-franco-sidebar dark:text-franco-light">Relato Identificado</h3>
+                            </div>
+                            <p class="text-xs text-franco-sidebar/70 dark:text-franco-light/70 mt-2 leading-relaxed">
+                                Seus dados serão mantidos sob sigilo corporativo absoluto de acordo com as Políticas de Compliance da Franco e LGPD.
+                            </p>
+                        </label>
+                    </div>
+
+                    <div id="identificado-fields" class="hidden p-6 rounded-2xl border border-franco-gray dark:border-franco-sidebarHover bg-franco-gray/40 dark:bg-franco-dark/60 space-y-4">
+                        <h4 class="text-sm font-bold text-franco-blue flex items-center gap-2"><i class="fas fa-lock"></i> Informações do Relator</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="space-y-1">
+                                <label class="text-xs font-semibold text-franco-sidebar dark:text-franco-light" >Nome Completo<span class="text-red-500"> *</span></label>
+                                <input type="text" name="nome" placeholder="Ex: João Silva" class="w-full bg-franco-light dark:bg-franco-dark border border-franco-gray dark:border-franco-sidebarHover rounded-xl px-4 py-2.5 text-sm focus:border-franco-blue focus:ring-1 focus:ring-franco-blue outline-none text-franco-sidebar dark:text-franco-light">
+                            </div>
+                            <div class="space-y-1">
+                                <label class="block text-xs font-semibold text-franco-sidebar dark:text-franco-light">E-mail de Contato</label>
+                                <input type="email" name="email" placeholder="Ex: joao@email.com" class="w-full bg-franco-light dark:bg-franco-dark border border-franco-gray dark:border-franco-sidebarHover rounded-xl px-4 py-2.5 text-sm focus:border-franco-blue focus:ring-1 focus:ring-franco-blue outline-none text-franco-sidebar dark:text-franco-light">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="space-y-1">
+                                <label class="block text-xs font-semibold text-franco-sidebar dark:text-franco-light">Telefone</label>
+                                <input type="tel" name="telefone" placeholder="Ex: (11) 98888-8888" class="w-full bg-franco-light dark:bg-franco-dark border border-franco-gray dark:border-franco-sidebarHover rounded-xl px-4 py-2.5 text-sm focus:border-franco-blue focus:ring-1 focus:ring-franco-blue outline-none text-franco-sidebar dark:text-franco-light">
+                            </div>
+                            <div class="space-y-1 flex items-end">
+                                <div class="flex items-center gap-2 h-full pb-2">
+                                    <input type="checkbox" id="contato_sigiloso" name="contato_sigiloso" value="sim" checked class="text-franco-blue focus:ring-franco-blue border-franco-gray dark:border-franco-sidebar/50 bg-franco-light dark:bg-franco-dark rounded">
+                                    <label for="contato_sigiloso" class="text-xs text-franco-sidebar/75 dark:text-franco-light/75 select-none">Prefiro contatos apenas por e-mail (sem ligações)</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="step-content-2" class="hidden space-y-6">
+                    <div class="border-b border-franco-gray dark:border-franco-sidebarHover pb-4">
+                        <h2 class="text-xl font-bold text-franco-sidebar dark:text-franco-light flex items-center gap-2">
+                            <i class="fas fa-tags text-franco-blue"></i> 2. Natureza da Violação
+                        </h2>
+                        <p class="text-xs text-franco-sidebar/70 dark:text-franco-light/75 mt-1">Indique a categoria do incidente de conformidade.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="space-y-4">
+                            <div class="space-y-2">
+                                <label class="block text-sm font-semibold text-franco-sidebar dark:text-franco-light">Categoria Principal <span class="text-red-500">*</span></label>
+                                <select required id="violacao_categoria" name="categoria" class="w-full bg-franco-gray dark:bg-franco-dark border border-franco-gray dark:border-franco-sidebarHover rounded-xl px-4 py-3 text-sm focus:border-franco-blue focus:ring-1 focus:ring-franco-blue outline-none text-franco-sidebar dark:text-franco-light">
+                                    <option value="">Selecione uma categoria...</option>
+                                    <option value="assedio_moral">Assédio Moral / Abuso de Autoridade</option>
+                                    <option value="assedio_sexual">Assédio Sexual</option>
+                                    <option value="fraude_financeira">Fraude Financeira</option>
+                                    <option value="corrupcao">Corrupção / Suborno / Favorecimento ilegal</option>
+                                    <option value="conflito_interesses">Conflito de Interesses</option>
+                                    <option value="vazamento_dados">Vazamento de Dados / Desrespeito à LGPD</option>
+                                    <option value="discriminacao">Discriminação (Raça, Gênero, Orientação Sexual, etc.)</option>
+                                    <option value="furto_roubo">Furto / Roubo / Apropriação indébita</option>
+                                    <option value="lavagem_dinheiro">Lavagem de Dinheiro</option>
+                                    <option value="finance_terrorist">Financiamento de Terrorismo</option>
+                                    <option value="guns_market">Proliferação de Armas de Destruição em Massa</option>
+                                    <option value="outro">Outra violação ética administrativa</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <div class="bg-franco-gray/30 dark:bg-franco-dark/60 p-6 rounded-2xl border border-franco-gray dark:border-franco-sidebar flex flex-col justify-center space-y-4">
+                            <h4 class="font-bold text-sm text-franco-blue flex items-center gap-2"><i class="fas fa-circle-info"></i> Recomendações de Triagem</h4>
+                            <p class="text-xs text-franco-sidebar/70 dark:text-franco-light/75 leading-relaxed">
+                                A triagem correta dos relatos agiliza a verificação interna. Denúncias financeiras e operacionais críticas são imediatamente direcionadas ao Comitê de Ética e Compliance.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="step-content-3" class="hidden space-y-6">
+                    <div class="border-b border-franco-gray dark:border-franco-sidebarHover pb-4">
+                        <h2 class="text-xl font-bold text-franco-sidebar dark:text-franco-light flex items-center gap-2">
+                            <i class="fas fa-file-lines text-franco-blue"></i> 3. Detalhamento do Ocorrido
+                        </h2>
+                        <p class="text-xs text-franco-sidebar/70 dark:text-franco-light/75 mt-1">Descreva de forma clara e objetiva para darmos andamento à auditoria.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="space-y-1">
+                            <label class="block text-sm font-semibold text-franco-sidebar dark:text-franco-light">Quem esteve envolvido? </label>
+                            <input type="text"  name="envolvidos" placeholder="Nomes, cargos, filiais ou setores envolvidos" class="w-full bg-franco-gray dark:bg-franco-dark border border-franco-gray dark:border-franco-sidebarHover rounded-xl px-4 py-3 text-sm focus:border-franco-blue focus:ring-1 focus:ring-franco-blue outline-none text-franco-sidebar dark:text-franco-light">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="block text-sm font-semibold text-franco-sidebar dark:text-franco-light">Onde ocorreu? </label>
+                            <input type="text"  name="local" placeholder="Ex: Filial, canal digital, setor financeiro, etc." class="w-full bg-franco-gray dark:bg-franco-dark border border-franco-gray dark:border-franco-sidebarHover rounded-xl px-4 py-3 text-sm focus:border-franco-blue focus:ring-1 focus:ring-franco-blue outline-none text-franco-sidebar dark:text-franco-light">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="space-y-1">
+                            <label class="block text-sm font-semibold text-franco-sidebar dark:text-franco-light">Quando aconteceu? </label>
+                            <input type="date"  name="data_ocorrencia" class="w-full bg-franco-gray dark:bg-franco-dark border border-franco-gray dark:border-franco-sidebarHover rounded-xl px-4 py-3 text-sm focus:border-franco-blue focus:ring-1 focus:ring-franco-blue outline-none text-franco-sidebar dark:text-franco-light">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="block text-sm font-semibold text-franco-sidebar dark:text-franco-light">Ocorrência contínua? </label>
+                            <div class="grid grid-cols-2 gap-2">
+                                <label class="cursor-pointer block">
+                                    <input type="radio" name="continua" value="sim" checked class="sr-only peer">
+                                    <div class="border border-franco-gray dark:border-franco-sidebarHover bg-franco-gray/40 dark:bg-franco-dark/60 text-center py-3 rounded-xl transition-all hover:border-franco-blue peer-checked:border-franco-blue peer-checked:bg-franco-blue/10 dark:peer-checked:bg-franco-blue/20">
+                                        <span class="text-xs text-franco-sidebar dark:text-franco-light font-semibold block peer-checked:text-franco-blue">Sim, continua ocorrendo</span>
+                                    </div>
+                                </label>
+                                
+                                <label class="cursor-pointer block">
+                                    <input type="radio" name="continua" value="nao" class="sr-only peer">
+                                    <div class="border border-franco-gray dark:border-franco-sidebarHover bg-franco-gray/40 dark:bg-franco-dark/60 text-center py-3 rounded-xl transition-all hover:border-franco-blue peer-checked:border-franco-blue peer-checked:bg-franco-blue/10 dark:peer-checked:bg-franco-blue/20">
+                                        <span class="text-xs text-franco-sidebar dark:text-franco-light font-semibold block peer-checked:text-franco-blue">Não, é fato passado/único</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="block text-sm font-semibold text-franco-sidebar dark:text-franco-light">Relato Detalhado do Caso <span class="text-red-500">*</span></label>
+                        <p class="text-xs text-franco-sidebar/70 dark:text-franco-light/75 mb-2">Por favor, descreva em detalhes o fato. Esclareça o que houve, como tomou conhecimento do caso e se existem indícios.</p>
+                        <textarea required name="descricao" rows="5" placeholder="Forneça o máximo de informações e datas..." class="w-full bg-franco-gray dark:bg-franco-dark border border-franco-gray dark:border-franco-sidebarHover rounded-xl px-4 py-3 text-sm focus:border-franco-blue focus:ring-1 focus:ring-franco-blue outline-none text-franco-sidebar dark:text-franco-light resize-none"></textarea>
+                    </div>
+                </div>
+
+                <div id="step-content-4" class="hidden space-y-6">
+                    <div class="border-b border-franco-gray dark:border-franco-sidebarHover pb-4">
+                        <h2 class="text-xl font-bold text-franco-sidebar dark:text-franco-light flex items-center gap-2">
+                            <i class="fas fa-folder-open text-franco-blue"></i> 4. Evidências e Testemunhas
+                        </h2>
+                        <p class="text-xs text-franco-sidebar/70 dark:text-franco-light/75 mt-1">Insira elementos adicionais de apoio que ajudem a robustecer o processo.</p>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="block text-sm font-semibold text-franco-sidebar dark:text-franco-light">Alguma testemunha pode confirmar o ocorrido?</label>
+                        <input type="text" name="testemunhas" placeholder="Nomes, cargos ou departamentos que presenciaram os fatos" class="w-full bg-franco-gray dark:bg-franco-dark border border-franco-gray dark:border-franco-sidebarHover rounded-xl px-4 py-3 text-sm focus:border-franco-blue focus:ring-1 focus:ring-franco-blue outline-none text-franco-sidebar dark:text-franco-light">
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-sm font-semibold text-franco-sidebar dark:text-franco-light">Provas Documentais (Prints, Documentos, Fotos, Áudio)</label>
+                        
+                        <div class="border-2 border-dashed border-franco-gray dark:border-franco-sidebarHover hover:border-franco-blue bg-franco-gray/20 dark:bg-franco-dark/60 rounded-2xl p-8 text-center cursor-pointer transition-all relative" id="dropzone" onclick="triggerFileInput()">
+                            <input type="file" id="evidence-file" accept=".pdf, .png, .jpg, .jpeg, .mp3, .mp4, application/pdf, image/png, image/jpeg, audio/mpeg, video/mp4" class="hidden" multiple onchange="handleFileSelect(event)">
+                            <div class="space-y-2">
+                                <i class="fas fa-cloud-arrow-up text-3xl text-franco-blue"></i>
+                                <p class="text-sm font-bold text-franco-sidebar dark:text-franco-light">Arraste os arquivos aqui ou toque para navegar</p>
+                                <p class="text-xs text-franco-sidebar/60 dark:text-franco-light/60">Extensões permitidas: PDF, PNG, JPG, MP3 e MP4 (Limite de 15MB)</p>
+                            </div>
+                        </div>
+
+                        <div id="file-list" class="space-y-2"></div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-franco-blue/5 border border-franco-blue/20 flex items-start gap-3">
+                        <input type="checkbox" required id="concordo_compliance_form" class="mt-1 text-franco-blue focus:ring-franco-blue border-franco-gray dark:border-franco-sidebar/50 bg-franco-light dark:bg-franco-dark rounded">
+                        <label for="concordo_compliance_form" class="text-xs text-franco-sidebar/70 dark:text-franco-light/75 leading-relaxed select-none">
+                            Declaro estar prestando informações verdadeiras e de boa-fé. Estou ciente de que denúncias caluniosas deliberadas podem acarretar em sanções éticas, conforme o Regimento Interno de Integridade da Franco. <span class="text-red-500">*</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="pt-6 border-t border-franco-gray dark:border-franco-sidebarHover flex items-center justify-between">
+                    <button type="button" id="prev-btn" onclick="nextPrevStep(-1)" class="hidden bg-franco-gray dark:bg-franco-dark hover:bg-franco-gray/80 dark:hover:bg-slate-800 text-franco-sidebar dark:text-franco-light border border-franco-gray dark:border-franco-sidebarHover font-semibold px-6 py-2.5 rounded-xl transition-all">
+                        Anterior
+                    </button>
+                    <div class="flex items-center gap-3 ml-auto">
+                        <button type="button" onclick="cancelReporting()" class="text-franco-sidebar/70 dark:text-franco-light/70 hover:text-red-500 text-sm font-semibold px-4 py-2">
+                            Cancelar
+                        </button>
+                        <button type="submit" id="next-btn" class="bg-franco-blue hover:bg-opacity-90 text-white font-bold px-6 py-2.5 rounded-xl transition-all shadow-lg shadow-franco-blue/20 flex items-center gap-2">
+                            Avançar
+                        </button>
+                    </div>
+                </div>
+
+            </form>
+        </section>
+
+        <section id="tracker-section" class="hidden bg-white dark:bg-franco-sidebar rounded-3xl border border-franco-gray dark:border-franco-sidebar/50 p-6 sm:p-10 space-y-8 shadow-xl animate-fadeIn">
+            <div class="border-b border-franco-gray dark:border-franco-sidebarHover pb-4">
+                <h2 class="text-2xl font-bold text-franco-sidebar dark:text-franco-light flex items-center gap-2">
+                    <i class="fas fa-shield-halved text-franco-blue"></i> Acompanhamento de Caso Ético
+                </h2>
+                <p class="text-sm text-franco-sidebar/70 dark:text-franco-light/75 mt-1">Insira seu número de protocolo para acompanhar o andamento da auditoria.</p>
+            </div>
+
+            <div id="tracker-search" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end bg-franco-gray/40 dark:bg-franco-dark/60 p-6 rounded-2xl border border-franco-gray dark:border-franco-sidebar/50">
+                
+                <div class="space-y-1.5 md:col-span-2">
+                    <label class="block text-xs font-semibold text-franco-sidebar/80 dark:text-franco-light/85 uppercase tracking-wider">Número do Protocolo</label>
+                    <input type="text" id="tracker-protocol-input" placeholder="Ex: FRANCO20260605-0001" class="w-full bg-franco-light dark:bg-franco-dark border border-franco-gray dark:border-franco-sidebarHover rounded-xl px-4 py-3 text-sm focus:border-franco-blue focus:ring-1 focus:ring-franco-blue outline-none text-franco-sidebar dark:text-franco-light uppercase">
+                </div>
+                
+                <div class="w-full">
+                    <button onclick="checkProtocolStatus()" class="w-full bg-franco-blue hover:bg-opacity-90 text-white font-bold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2">
+                        <i class="fas fa-magnifying-glass"></i> Consultar
+                    </button>
+                </div>
+            </div>
+
+            <div id="tracker-panel" class="hidden space-y-8 animate-fadeIn">
+                <div class="bg-franco-gray/40 dark:bg-franco-dark p-6 rounded-2xl border border-franco-gray dark:border-franco-sidebar/60 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs text-franco-sidebar/60 dark:text-franco-light/60">Código de Controle:</span>
+                            <span class="font-bold text-franco-blue" id="tracker-case-protocol">FRANCO20260605-0001</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-franco-sidebar dark:text-franco-light mt-1" id="tracker-case-title">Violação de Dados / LGPD</h3>
+                        <p class="text-xs text-franco-sidebar/60 dark:text-franco-light/60 mt-1">Abertura: <span id="tracker-case-date">05/06/2026</span></p>
+                    </div>
+                    <div>
+                        <div class="inline-flex items-center gap-2 bg-amber-500/10 text-amber-500 border border-amber-500/20 px-4 py-2 rounded-full font-semibold text-xs animate-pulse" id="tracker-case-status">
+                            <i class="fas fa-spinner animate-spin"></i> Análise Preliminar em Andamento
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-franco-gray/10 dark:bg-franco-dark/30 p-6 rounded-2xl border border-franco-gray dark:border-franco-sidebar/40">
+                    <h4 class="font-bold text-sm text-franco-sidebar dark:text-franco-light mb-6">Processo de Apuração</h4>
+                    <div class="relative pl-6 space-y-6 border-l-2 border-franco-gray dark:border-slate-800">
+                        <div class="relative">
+                            <span class="absolute -left-[31px] top-0.5 bg-franco-blue text-white w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold">
+                                <i class="fas fa-check"></i>
+                            </span>
+                            <h5 class="font-bold text-sm text-franco-sidebar dark:text-franco-light">Denúncia Recebida</h5>
+                            <p class="text-xs text-franco-sidebar/60 dark:text-franco-light/60 mt-0.5" id="timeline-date-1">05/06/2026 - 09:15</p>
+                        </div>
+                        <div class="relative">
+                            <span class="absolute -left-[31px] top-0.5 bg-franco-gray dark:bg-slate-800 text-franco-sidebar dark:text-franco-light w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold" id="timeline-badge-3">
+                                <i class="fas fa-spinner animate-spin"></i>
+                            </span>
+                            <h5 class="font-bold text-sm text-franco-sidebar dark:text-franco-light" id="timeline-title-3">Análise de Provas</h5>
+                            <p class="text-xs text-franco-sidebar/60 dark:text-franco-light/60 mt-0.5" id="timeline-date-3">Aguardando início formal</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-franco-gray dark:border-franco-sidebar py-6 bg-franco-gray/40 dark:bg-franco-sidebar/30 text-center text-xs text-franco-sidebar/60 dark:text-franco-light/60 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <span class="font-extrabold tracking-tighter text-franco-sidebar dark:text-franco-light">FRANCO</span>
+                <span>© 2026. Todos os direitos reservados.</span>
+            </div>
+            <div class="flex gap-4">
+                <a href="https://www.soufranco.com.br/regulatorio/politica-de-privacidade-de-dados" target="_blank" class="hover:text-franco-blue transition-colors">Política de Privacidade de Dados</a>
+                <span>•</span>
+                <span class="text-franco-blue">Ouvidoria Geral e Gestão de Riscos</span>
+            </div>
+        </div>
+    </footer>
+
+    <div id="success-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 z-50 animate-fadeIn">
+        <div class="bg-white dark:bg-franco-sidebar border border-franco-gray dark:border-franco-sidebarHover w-full max-w-xl rounded-3xl overflow-hidden shadow-2xl transform scale-95 transition-all">
+            <div class="bg-gradient-to-tr from-franco-blue to-franco-sidebar p-6 text-center text-white relative">
+                <div class="w-16 h-16 rounded-full bg-white/10 mx-auto flex items-center justify-center text-3xl mb-3 shadow-lg">
+                    <i class="fas fa-check-double text-franco-blue"></i>
+                </div>
+                <h3 class="text-xl font-bold">Relato Protocolado com Sucesso!</h3>
+                <p class="text-xs text-white/80 mt-1 leading-relaxed">Sua denúncia foi recebida pelo Comitê Confidencial de Ouvidoria da Franco.</p>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-6">
+                <div class="bg-franco-gray dark:bg-franco-dark p-4 rounded-xl border border-franco-gray dark:border-franco-sidebar/50 flex items-start gap-3">
+                    <span class="text-amber-500 mt-0.5"><i class="fas fa-triangle-exclamation"></i></span>
+                    <p class="text-xs text-franco-sidebar/70 dark:text-franco-light/70 leading-relaxed">
+                        <strong class="text-franco-sidebar dark:text-franco-light">ATENÇÃO:</strong> Guarde o seu número de protocolo. Ele é a única chave necessária para que você possa acompanhar o andamento da sua manifestação anonimamente.
+                    </p>
+                </div>
+
+                <div class="bg-franco-gray/40 dark:bg-franco-dark/60 p-5 rounded-2xl border border-franco-gray dark:border-franco-sidebar/50">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <span class="text-[10px] text-franco-sidebar/60 dark:text-franco-light/60 uppercase tracking-wider block">Número do Protocolo</span>
+                            <span class="font-mono text-xl sm:text-2xl font-bold text-franco-blue uppercase tracking-widest" id="modal-protocol-number"></span>
+                        </div>
+                        <button onclick="copyToClipboard('modal-protocol-number')" class="p-3 hover:bg-franco-gray dark:hover:bg-franco-sidebar rounded-xl text-franco-sidebar/60 dark:text-franco-light/60 hover:text-franco-blue dark:hover:text-franco-blue transition-all bg-white dark:bg-franco-dark shadow-sm border border-franco-gray dark:border-franco-sidebar/50" title="Copiar Protocolo">
+                            <i class="fas fa-copy text-lg"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 pt-2">
+                    <button onclick="closeSuccessModal()" class="w-full bg-franco-blue hover:bg-opacity-90 text-white font-bold py-3 rounded-xl transition-all text-xs uppercase tracking-wider">
+                        Concluir e Fechar
+                    </button>
+                    <button onclick="downloadSecureCredentials()" class="w-full bg-franco-gray dark:bg-franco-dark hover:bg-franco-gray/80 dark:hover:bg-slate-800 text-franco-sidebar dark:text-franco-light border border-franco-gray dark:border-franco-sidebarHover font-semibold py-3 rounded-xl transition-all text-xs flex items-center justify-center gap-2 shadow-sm">
+                        <i class="fas fa-download"></i> Baixar Recibo (.txt)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-message" class="fixed bottom-6 right-6 bg-white dark:bg-franco-sidebar border border-franco-gray dark:border-franco-sidebarHover px-5 py-4 rounded-xl shadow-2xl flex items-center gap-3 transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+        <span class="w-8 h-8 rounded-lg bg-franco-blue/10 text-franco-blue flex items-center justify-center text-sm"><i class="fas fa-check"></i></span>
+        <div>
+            <p class="text-xs font-bold text-franco-sidebar dark:text-franco-light" id="toast-title">Copiado para a área de transferência!</p>
+            <p class="text-[10px] text-franco-sidebar/70 dark:text-franco-light/70" id="toast-subtitle">Você já pode colar as credenciais onde preferir.</p>
+        </div>
+    </div>
+
+    <script>
+        // CONFIGURAÇÃO DO ENDPOINT (WEBHOOK)
+        const URL_DO_WEBHOOK = "https://script.google.com/macros/s/AKfycbxoyWZkXT-7bO7ROMFmwv964AwIqUuBVUXwUJa8PmeZEdb-3PCFCYb-Q8Ts2Kf0-rmw/exec"; 
+
+        // Global State
+        let currentStep = 1;
+        const totalSteps = 4;
+        const uploadedFiles = [];
+        
+        // Mock DB para simulação inicial com a formatação solicitada (FRANCOYYYYMMDD-XXXX)
+        const reportsDB = {
+            'FRANCO20260605-0001': {
+                protocol: 'FRANCO20260605-0001',
+                title: 'Vazamento de Dados / LGPD',
+                dataEnvio: '05/06/2026'
+            }
+        }; 
+
+        // Theme Toggle Functionality
+        function initTheme() {
+            const userTheme = localStorage.getItem('theme');
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            if (userTheme === 'dark' || (!userTheme && systemTheme === 'dark')) {
+                document.documentElement.classList.add('dark');
+                document.getElementById('theme-icon').className = 'fas fa-sun text-sm sm:text-base text-yellow-400';
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.getElementById('theme-icon').className = 'fas fa-moon text-sm sm:text-base';
+            }
+        }
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            const icon = document.getElementById('theme-icon');
+            if (isDark) {
+                localStorage.setItem('theme', 'dark');
+                icon.className = 'fas fa-sun text-sm sm:text-base text-yellow-400';
+            } else {
+                localStorage.setItem('theme', 'light');
+                icon.className = 'fas fa-moon text-sm sm:text-base';
+            }
+        }
+        initTheme();
+
+        // Navigation Tabs Control
+        function switchTab(sectionId) {
+            document.getElementById('welcome-view').classList.add('hidden');
+            document.getElementById('form-section').classList.add('hidden');
+            document.getElementById('tracker-section').classList.add('hidden');
+            
+            if(sectionId === 'form-section') {
+                document.getElementById('form-section').classList.remove('hidden');
+            } else if(sectionId === 'tracker-section') {
+                document.getElementById('tracker-section').classList.remove('hidden');
+            } else {
+                document.getElementById('welcome-view').classList.remove('hidden');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Action Start Reporting
+        function startReportingForm() {
+            const termsWelcome = document.getElementById('concordo_welcome');
+            if (termsWelcome && !termsWelcome.checked) {
+                showToast("Aceite Obrigatório", "Confirme que leu as diretrizes de segurança e a declaração de boa-fé para prosseguir.", "fas fa-triangle-exclamation");
+                
+                const box = termsWelcome.closest('div.border');
+                box.classList.add('border-red-500');
+                setTimeout(() => box.classList.remove('border-red-500'), 1500);
+                return;
+            }
+
+            currentStep = 1;
+            showStep(currentStep);
+            switchTab('form-section');
+        }
+
+        function cancelReporting() {
+            if(confirm('Tem certeza de que deseja cancelar o preenchimento? Todo o progresso do relato será perdido por motivos de segurança.')) {
+                document.getElementById('denuncia-form').reset();
+                document.getElementById('concordo_welcome').checked = false;
+                uploadedFiles.length = 0;
+                updateFileList();
+                switchTab('welcome');
+            }
+        }
+
+        // Toggle Anonymous Fields dynamically
+        function toggleAnonimatoFields(value) {
+            const fields = document.getElementById('identificado-fields');
+            const labelAnon = document.getElementById('label-anonimo');
+            const labelIdent = document.getElementById('label-identificado');
+
+            if (value === 'identificado') {
+                fields.classList.remove('hidden');
+                labelIdent.classList.add('border-2', 'border-franco-blue', 'bg-franco-blue/5');
+                labelIdent.classList.remove('border-franco-gray', 'dark:border-franco-sidebarHover', 'bg-franco-gray/30', 'dark:bg-franco-dark/40');
+                labelAnon.classList.remove('border-2', 'border-franco-blue', 'bg-franco-blue/5');
+                labelAnon.classList.add('border-franco-gray', 'dark:border-franco-sidebar/50', 'bg-franco-gray/30', 'dark:bg-franco-dark/40');
+            } else {
+                fields.classList.add('hidden');
+                labelAnon.classList.add('border-2', 'border-franco-blue', 'bg-franco-blue/5');
+                labelAnon.classList.remove('border-franco-gray', 'dark:border-franco-sidebar/50', 'bg-franco-gray/30', 'dark:bg-franco-dark/40');
+                labelIdent.classList.remove('border-2', 'border-franco-blue', 'bg-franco-blue/5');
+                labelIdent.classList.add('border-franco-gray', 'dark:border-franco-sidebarHover', 'bg-franco-gray/30', 'dark:bg-franco-dark/40');
+            }
+        }
+
+        // Multi Step Progression Rules
+        function showStep(n) {
+            for (let i = 1; i <= totalSteps; i++) {
+                document.getElementById('step-content-' + i).classList.add('hidden');
+                
+                const ind = document.getElementById('step-indicator-' + i);
+                const badge = document.getElementById('step-badge-' + i);
+                const line = document.getElementById('step-line-' + i);
+                
+                if (ind && i < n) {
+                    ind.className = "flex items-center gap-2 text-franco-blue font-semibold text-sm";
+                    if(badge) { badge.className = "w-7 h-7 rounded-full bg-franco-blue text-white flex items-center justify-center font-bold text-xs"; badge.innerHTML = '<i class="fas fa-check"></i>'; }
+                    if(line) line.className = "w-10 h-0.5 bg-franco-blue";
+                } else if (ind && i === n) {
+                    ind.className = "flex items-center gap-2 text-franco-blue font-semibold text-sm";
+                    if(badge) { badge.className = "w-7 h-7 rounded-full bg-franco-blue text-white flex items-center justify-center font-bold text-xs"; badge.innerHTML = i; }
+                    if(line) line.className = "w-10 h-0.5 bg-franco-gray dark:bg-slate-700";
+                } else if (ind) {
+                    ind.className = "flex items-center gap-2 text-franco-sidebar/40 dark:text-franco-light/40 font-semibold text-sm";
+                    if(badge) { badge.className = "w-7 h-7 rounded-full bg-franco-gray dark:bg-slate-800 text-franco-sidebar/40 dark:text-franco-light/40 flex items-center justify-center font-bold text-xs"; badge.innerHTML = i; }
+                    if(line) line.className = "w-10 h-0.5 bg-franco-gray dark:bg-slate-700";
+                }
+            }
+
+            document.getElementById('step-content-' + n).classList.remove('hidden');
+
+            if (n === 1) document.getElementById('prev-btn').classList.add('hidden');
+            else document.getElementById('prev-btn').classList.remove('hidden');
+
+            const btnNext = document.getElementById('next-btn');
+            if (n === totalSteps) {
+                btnNext.innerHTML = 'Enviar Denúncia <i class="fas fa-paper-plane ml-1"></i>';
+                btnNext.className = "bg-franco-blue hover:bg-opacity-90 text-white font-bold px-8 py-3 rounded-xl transition-all shadow-lg shadow-franco-blue/20 flex items-center gap-2";
+                btnNext.onclick = null;
+                btnNext.type = "submit";
+            } else {
+                btnNext.innerHTML = 'Avançar';
+                btnNext.className = "bg-franco-blue hover:bg-opacity-90 text-white font-bold px-6 py-2.5 rounded-xl transition-all shadow-lg shadow-franco-blue/20 flex items-center gap-2";
+                btnNext.onclick = function(e) { e.preventDefault(); nextPrevStep(1); };
+                btnNext.type = "button";
+            }
+        }
+
+        function nextPrevStep(n) {
+            if (n === 1 && !validateCurrentStep()) return false;
+            currentStep += n;
+            showStep(currentStep);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function validateCurrentStep() {
+            const currentContainer = document.getElementById('step-content-' + currentStep);
+            const requiredFields = currentContainer.querySelectorAll('[required]');
+            let isValid = true;
+
+            requiredFields.forEach(field => {
+                if (field.type === 'radio') {
+                    const group = currentContainer.querySelectorAll(`input[name="${field.name}"]:checked`);
+                    if (group.length === 0) { isValid = false; field.focus(); }
+                } else if (field.type === 'checkbox') {
+                    if (!field.checked) { isValid = false; field.focus(); }
+                } else {
+                    if (!field.value.trim()) { isValid = false; field.focus(); }
+                }
+            });
+
+            if (!isValid) showToast("Aviso de Preenchimento", "Complete os campos obrigatórios (*) para seguir com segurança.", "fas fa-triangle-exclamation");
+            return isValid;
+        }
+
+       // Drag & Drop
+        function triggerFileInput() { document.getElementById('evidence-file').click(); }
+        function handleFileSelect(e) { addFilesToList(e.target.files); }
+        
+        function addFilesToList(files) {
+            // 1. Inclusão dos MIME Types para Áudio (MP3) e Vídeo (MP4)
+            const formatosPermitidos = [
+                'application/pdf', 
+                'image/png', 
+                'image/jpeg', 
+                'audio/mpeg',  
+                'video/mp4'    
+            ];
+
+            for(let i=0; i < files.length; i++) {
+                const file = files[i];
+
+                // 2. Trava de Tipo de Arquivo
+                if (!formatosPermitidos.includes(file.type)) {
+                    showToast("Formato Inválido", `Arquivo ${file.name} não aceito. Envie PDF, PNG, JPG, MP3 ou MP4.`, "fas fa-triangle-exclamation");
+                    continue; 
+                }
+
+                // 3. Trava de Tamanho
+                if (file.size > 15 * 1024 * 1024) {
+                    showToast("Limite Excedido", `O arquivo ${file.name} é maior que o limite de 15MB.`, "fas fa-triangle-exclamation");
+                    continue;
+                }
+                
+                uploadedFiles.push(file);
+            }
+            updateFileList();
+        }
+
+        function updateFileList() {
+            const list = document.getElementById('file-list');
+            list.innerHTML = ""; 
+            
+            uploadedFiles.forEach((file, index) => {
+                const item = document.createElement('div');
+                item.className = "flex items-center justify-between bg-franco-gray/60 dark:bg-franco-dark/60 border border-franco-gray dark:border-franco-sidebar p-3 rounded-xl text-xs";
+                
+                const leftDiv = document.createElement('div');
+                leftDiv.className = "flex items-center gap-2 text-franco-sidebar dark:text-franco-light";
+                
+                const icon = document.createElement('i');
+                icon.className = "fas fa-file-invoice text-franco-blue";
+                
+                const fileNameSpan = document.createElement('span');
+                fileNameSpan.className = "font-medium truncate max-w-[200px] sm:max-w-xs";
+                fileNameSpan.textContent = file.name; 
+                
+                const fileSizeSpan = document.createElement('span');
+                fileSizeSpan.className = "text-[10px] text-franco-sidebar/60 dark:text-franco-light/60";
+                fileSizeSpan.textContent = `(${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+                
+                const deleteBtn = document.createElement('button');
+                deleteBtn.type = "button";
+                deleteBtn.className = "text-red-500 hover:text-red-400 p-1";
+                deleteBtn.innerHTML = '<i class="fas fa-trash"></i>'; 
+                deleteBtn.onclick = () => removeUploadedFile(index);
+                
+                leftDiv.appendChild(icon);
+                leftDiv.appendChild(fileNameSpan);
+                leftDiv.appendChild(fileSizeSpan);
+                
+                item.appendChild(leftDiv);
+                item.appendChild(deleteBtn);
+                
+                list.appendChild(item);
+            });
+        }
+
+        function removeUploadedFile(index) {
+            uploadedFiles.splice(index, 1);
+            updateFileList();
+        }
+
+        // ==========================================
+        // NOVA FUNÇÃO DE GERAR PROTOCOLO SEGURO (Substituindo o Math.random vulnerável)
+        // ==========================================
+        function generateProtocolSecure() {
+            const date = new Date();
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            
+            // Usando Web Crypto API nativa para gerar números realmente imprevisíveis (Cryptographically Secure)
+            const randomBuffer = new Uint32Array(1);
+            window.crypto.getRandomValues(randomBuffer);
+            
+            // Limitar a um número entre 1 e 9999
+            const sequence = (randomBuffer[0] % 9999) + 1;
+            const paddedSequence = String(sequence).padStart(4, '0');
+            
+            return `FRANCO${year}${month}${day}-${paddedSequence}`;
+        }
+
+        // ==========================================
+        // INTEGRAÇÃO REAL DE API/WEBHOOK
+        // ==========================================
+        async function handleFormSubmit(e) {
+            e.preventDefault();
+            if(!validateCurrentStep()) return;
+
+            const btnSubmit = document.getElementById('next-btn');
+            const formElement = e.target;
+            
+            btnSubmit.innerHTML = '<i class="fas fa-circle-notch animate-spin"></i> Processando...';
+            btnSubmit.disabled = true;
+            btnSubmit.classList.add('opacity-50', 'cursor-not-allowed');
+
+            try {
+                const formData = new FormData(formElement);
+                
+                // Geramos o protocolo AQUI novamente, mas usando a função SEGURA construída acima.
+                const protocol = generateProtocolSecure();
+                
+                let formattedDate = formData.get('data_ocorrencia');
+                if (formattedDate) formattedDate = new Date(formattedDate).toLocaleDateString('pt-BR');
+
+                const nomeDigitado = formData.get('nome') ? formData.get('nome').trim() : '';
+                const emailDigitado = formData.get('email') ? formData.get('email').trim() : '';
+                const telDigitado = formData.get('telefone') ? formData.get('telefone').trim() : '';
+                const opcaoSelecionada = formData.get('anonimato'); 
+
+                let tipoRelatoFinal = 'TOTALMENTE ANÔNIMO';
+
+                if (opcaoSelecionada === 'identificado' && (nomeDigitado !== '' || emailDigitado !== '' || telDigitado !== '')) {
+                    tipoRelatoFinal = 'IDENTIFICADO';
+                }
+
+                const payload = {
+                    protocolo: protocol, // Re-adicionando para ir ao Apps Script
+                    anonimato: tipoRelatoFinal,
+                    relacionamento: formData.get('relacionamento'),
+                    
+                    denunciante_nome: tipoRelatoFinal === 'TOTALMENTE ANÔNIMO' ? 'Não Rastreável' : (nomeDigitado || 'Não Informado'),
+                    denunciante_email: tipoRelatoFinal === 'TOTALMENTE ANÔNIMO' ? 'Não Rastreável' : (emailDigitado || 'Não Informado'),
+                    denunciante_tel: tipoRelatoFinal === 'TOTALMENTE ANÔNIMO' ? 'Não Rastreável' : (telDigitado || 'Não Informado'),
+                    
+                    categoria_violacao: getCategoryReadableText(document.getElementById('violacao_categoria').value),
+                    criticidade: formData.get('urgencia') || 'Não Definida',
+                    envolvidos: formData.get('envolvidos') || 'Não Informado',
+                    local_ocorrido: formData.get('local') || 'Não Informado',
+                    data_ocorrencia: formattedDate || 'Não Informada',
+                    fato_continuo: formData.get('continua') === 'sim' ? 'Sim' : 'Não',
+                    descricao_relato: formData.get('descricao'),
+                    testemunhas: formData.get('testemunhas') || 'Nenhuma informada'
+                };
+
+                if (uploadedFiles.length > 0) {
+                    payload.anexos = [];
+                    for (let file of uploadedFiles) {
+                        const base64 = await fileToBase64(file);
+                        payload.anexos.push({
+                            nome: file.name,
+                            mime: file.type,
+                            data: base64
+                        });
+                    }
+                }
+
+                const response = await fetch(URL_DO_WEBHOOK, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+                
+                const result = await response.json();
+                
+                if (result.status !== "sucesso") {
+                    throw new Error(result.mensagem || 'Falha na comunicação com o servidor.');
+                }
+
+                reportsDB[protocol] = {
+                    protocol: protocol,
+                    title: payload.categoria_violacao,
+                    dataEnvio: new Date().toLocaleDateString('pt-BR')
+                };
+
+                // Agora exibimos o protocolo seguro que nós acabamos de gerar no client-side
+                document.getElementById('modal-protocol-number').innerText = protocol;
+                document.getElementById('success-modal').classList.remove('hidden');
+                document.getElementById('success-modal').classList.add('flex');
+
+                formElement.reset();
+                document.getElementById('concordo_welcome').checked = false;
+                uploadedFiles.length = 0;
+                updateFileList();
+
+            } catch (error) {
+                console.error("Erro ao enviar denúncia:", error);
+                showToast("Erro Técnico", "Não foi possível conectar ao servidor. Tente novamente em instantes.", "fas fa-xmark");
+            } finally {
+                btnSubmit.innerHTML = 'Enviar Denúncia <i class="fas fa-paper-plane ml-1"></i>';
+                btnSubmit.disabled = false;
+                btnSubmit.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+        }
+
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = error => reject(error);
+            });
+        }
+
+        // Helpers de Texto
+        function getCategoryReadableText(cat) {
+            const mapping = {
+                'assedio_moral': 'Assédio Moral / Abuso de Autoridade',
+                'assedio_sexual': 'Assédio Sexual',
+                'fraude_financeira': 'Fraude Financeira',
+                'corrupcao': 'Corrupção / Suborno / Favorecimento ilegal',
+                'conflito_interesses': 'Conflito de Interesses',
+                'vazamento_dados': 'Vazamento de Dados / LGPD',
+                'discriminacao': 'Discriminação',
+                'furto_roubo': 'Furto / Roubo',
+                'lavagem_dinheiro': 'Lavagem de Dinheiro',
+                'finance_terrorist': 'Financiamento de Terrorismo',
+                'guns_market': 'Proliferação de Armas',
+                'outro': 'Outra violação ética'
+            };
+            return mapping[cat] || cat;
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('success-modal').classList.add('hidden');
+            document.getElementById('success-modal').classList.remove('flex');
+            switchTab('welcome');
+        }
+
+        function downloadSecureCredentials() {
+            const protocol = document.getElementById('modal-protocol-number').innerText;
+            const text = `FRANCO S.A. - PROTOCOLO SEGURO\n\nProtocolo: ${protocol}\n\nGuarde este número com cuidado. Para preservar o seu anonimato, o acompanhamento e a inclusão de novas provas é feita exclusivamente através deste protocolo.`;
+            const blob = new Blob([text], {type: "text/plain;charset=utf-8"});
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = `recibo-ouvidoria-${protocol}.txt`;
+            link.click();
+        }
+
+        // Tracker Busca Simples
+        function checkProtocolStatus() {
+            const prot = document.getElementById('tracker-protocol-input').value.trim().toUpperCase();
+            
+            if (!prot) {
+                showToast("Dados Incompletos", "Por favor, insira o número do seu protocolo.", "fas fa-triangle-exclamation");
+                return;
+            }
+
+            const caseData = reportsDB[prot];
+
+            if (caseData) {
+                document.getElementById('tracker-case-protocol').innerText = caseData.protocol;
+                document.getElementById('tracker-case-title').innerText = caseData.title;
+                document.getElementById('tracker-case-date').innerText = caseData.dataEnvio;
+                document.getElementById('tracker-panel').classList.remove('hidden');
+                showToast("Acesso Autorizado", "Dados carregados com segurança.", "fas fa-shield-halved");
+            } else {
+                document.getElementById('tracker-panel').classList.add('hidden');
+                showToast("Não Encontrado", "O protocolo informado não foi localizado.", "fas fa-xmark");
+            }
+        }
+
+        // Toast Messages Helper Dinâmico
+        function showToast(title, subtitle, iconClass = "fas fa-check") {
+            const toast = document.getElementById('toast-message');
+            document.getElementById('toast-title').innerText = title;
+            document.getElementById('toast-subtitle').innerText = subtitle;
+            
+            const iconContainer = toast.querySelector('span');
+            iconContainer.innerHTML = `<i class="${iconClass}"></i>`;
+            
+            toast.className = "fixed bottom-6 right-6 px-5 py-4 rounded-xl shadow-2xl flex items-center gap-3 transform translate-y-20 opacity-0 transition-all duration-300 z-50 border";
+
+            if (iconClass.includes("xmark")) {
+                toast.classList.add("bg-red-50", "dark:bg-red-950/40", "border-red-200", "dark:border-red-900/50");
+                document.getElementById('toast-title').className = "text-xs font-bold text-red-800 dark:text-red-400";
+                document.getElementById('toast-subtitle').className = "text-[10px] text-red-700/80 dark:text-red-300/70";
+                iconContainer.className = "w-8 h-8 rounded-lg bg-red-500 text-white flex items-center justify-center text-sm shadow-sm";
+            } else if (iconClass.includes("exclamation")) {
+                toast.classList.add("bg-amber-50", "dark:bg-amber-950/40", "border-amber-200", "dark:border-amber-900/50");
+                document.getElementById('toast-title').className = "text-xs font-bold text-amber-800 dark:text-amber-400";
+                document.getElementById('toast-subtitle').className = "text-[10px] text-amber-700/80 dark:text-amber-300/70";
+                iconContainer.className = "w-8 h-8 rounded-lg bg-amber-500 text-white flex items-center justify-center text-sm shadow-sm animate-bounce";
+            } else {
+                toast.classList.add("bg-white", "dark:bg-franco-sidebar", "border-franco-gray", "dark:border-franco-sidebarHover");
+                document.getElementById('toast-title').className = "text-xs font-bold text-franco-sidebar dark:text-franco-light";
+                document.getElementById('toast-subtitle').className = "text-[10px] text-franco-sidebar/70 dark:text-franco-light/70";
+                iconContainer.className = "w-8 h-8 rounded-lg bg-franco-blue/10 text-franco-blue flex items-center justify-center text-sm";
+            }
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 4000);
+        }
+
+        function copyToClipboard(elementId) {
+            const text = document.getElementById(elementId).innerText;
+            const temp = document.createElement("textarea");
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand("copy");
+            document.body.removeChild(temp);
+            showToast("Copiado!", "Salvo na área de transferência.", "fas fa-copy");
+        }
+    </script>
+</body>
+</html>
